@@ -1,0 +1,15 @@
+version: "3"
+services:
+  accounts-service:
+    container_name: accounts-service
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: car-pool/accounts-service
+    ports:
+      - 8086:8086
+    networks:
+      - projects_default
+networks:
+  projects_default:
+    external: true
